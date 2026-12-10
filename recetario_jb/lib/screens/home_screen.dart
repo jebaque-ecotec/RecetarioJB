@@ -1,11 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/receta_prueba.dart';
+import '../widgets/barra_busqueda.dart';
 import '../widgets/receta_card.dart';
 import 'detail_screen.dart';
 import 'favorites_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final bool modoOscuro;
+  final ValueChanged<bool> onCambiarTema;
+
+  const HomeScreen({
+    super.key,
+    required this.modoOscuro,
+    required this.onCambiarTema,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -15,12 +23,76 @@ class _HomeScreenState extends State<HomeScreen> {
   int _indice = 0; // 0 = Inicio, 1 = Favoritos
   final List<String> _titulos = ['Recetario', 'Favoritos'];
 
+  final Set<String> _favoritos = {}; // nombres de las recetas favoritas
+  String _busqueda = '';
+
+  void _alternarFavorito(RecetaPrueba receta) {
+    setState(() {
+      if (_favoritos.contains(receta.nombre)) {
+        _favoritos.remove(receta.nombre);
+      } else {
+        _favoritos.add(receta.nombre);
+      }
+    });
+  }
+
+  void _abrirDetalle(RecetaPrueba receta) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => DetailScreen(
+          receta: receta,
+          esFavorito: _favoritos.contains(receta.nombre),
+          onFavorito: () => _alternarFavorito(receta),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final paginas = [const _ListaRecetas(), const FavoritesScreen()];
+    // Filtra por el texto buscado (sin importar mayúsculas).
+    final filtradas = recetasPrueba
+        .where((r) => r.nombre.toLowerCase().contains(_busqueda.toLowerCase()))
+        .toList();
+
+    final soloFavoritas =
+        recetasPrueba.where((r) => _favoritos.contains(r.nombre)).toList();
+
+    final paginas = [
+      Column(
+        children: [
+          BarraBusqueda(onBuscar: (texto) => setState(() => _busqueda = texto)),
+          Expanded(
+            child: ListaRecetas(
+              recetas: filtradas,
+              favoritos: _favoritos,
+              onTapReceta: _abrirDetalle,
+              onFavorito: _alternarFavorito,
+              mensajeVacio: 'No se encontraron recetas',
+            ),
+          ),
+        ],
+      ),
+      FavoritesScreen(
+        recetas: soloFavoritas,
+        favoritos: _favoritos,
+        onTapReceta: _abrirDetalle,
+        onFavorito: _alternarFavorito,
+      ),
+    ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(_titulos[_indice])),
+      appBar: AppBar(
+        title: Text(_titulos[_indice]),
+        actions: [
+          const Icon(Icons.dark_mode),
+          Switch(
+            value: widget.modoOscuro,
+            onChanged: widget.onCambiarTema,
+          ),
+        ],
+      ),
       body: paginas[_indice],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _indice,
@@ -30,32 +102,6 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'Favoritos'),
         ],
       ),
-    );
-  }
-}
-
-// Lista de recetas de prueba. Al tocar una tarjeta, se abre el detalle
-// y se le pasa la receta seleccionada.
-class _ListaRecetas extends StatelessWidget {
-  const _ListaRecetas();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.builder(
-      itemCount: recetasPrueba.length,
-      itemBuilder: (context, index) {
-        final receta = recetasPrueba[index];
-        return RecetaCard(
-          nombre: receta.nombre,
-          categoria: receta.categoria,
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => DetailScreen(receta: receta)),
-            );
-          },
-        );
-      },
     );
   }
 }
