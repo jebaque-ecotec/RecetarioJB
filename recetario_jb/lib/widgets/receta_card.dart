@@ -4,13 +4,17 @@ import 'package:material_ui/material_ui.dart';
 class RecetaCard extends StatelessWidget {
   final String nombre;
   final String categoria;
+  final bool esFavorito;
   final VoidCallback onTap;
+  final VoidCallback onFavorito;
 
   const RecetaCard({
     super.key,
     required this.nombre,
     required this.categoria,
+    required this.esFavorito,
     required this.onTap,
+    required this.onFavorito,
   });
 
   @override
@@ -18,11 +22,16 @@ class RecetaCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: ListTile(
-        // Más adelante aquí pondremos la imagen real de la receta.
         leading: const CircleAvatar(child: Icon(Icons.restaurant)),
         title: Text(nombre),
         subtitle: Text(categoria),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: IconButton(
+          icon: Icon(
+            esFavorito ? Icons.favorite : Icons.favorite_border,
+            color: esFavorito ? Colors.red : null,
+          ),
+          onPressed: onFavorito,
+        ),
         onTap: onTap,
       ),
     );

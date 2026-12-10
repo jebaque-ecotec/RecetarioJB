@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/receta_prueba.dart';
 import '../widgets/barra_busqueda.dart';
-import '../widgets/receta_card.dart';
+import '../widgets/lista_recetas.dart';
 import 'detail_screen.dart';
 import 'favorites_screen.dart';
 
@@ -21,7 +21,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _indice = 0; // 0 = Inicio, 1 = Favoritos
-  final List<String> _titulos = ['Recetario', 'Favoritos'];
+  final List<String> _titulos = ['Recetario JB', 'Favoritos'];
 
   final Set<String> _favoritos = {}; // nombres de las recetas favoritas
   String _busqueda = '';

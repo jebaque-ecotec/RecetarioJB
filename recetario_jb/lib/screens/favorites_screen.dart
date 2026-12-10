@@ -1,32 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/receta_prueba.dart';
-import '../widgets/receta_card.dart';
-import 'detail_screen.dart';
+import '../widgets/lista_recetas.dart';
 
-// Esta pantalla NO tiene Scaffold propio: el AppBar y el menú inferior
-// los pone HomeScreen. Por ahora muestra 2 recetas de prueba.
+// Sin Scaffold propio: el AppBar y el menú inferior los pone HomeScreen.
 class FavoritesScreen extends StatelessWidget {
-  const FavoritesScreen({super.key});
+  final List<RecetaPrueba> recetas;
+  final Set<String> favoritos;
+  final ValueChanged<RecetaPrueba> onTapReceta;
+  final ValueChanged<RecetaPrueba> onFavorito;
+
+  const FavoritesScreen({
+    super.key,
+    required this.recetas,
+    required this.favoritos,
+    required this.onTapReceta,
+    required this.onFavorito,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final favoritos = recetasPrueba.take(2).toList();
-
-    return ListView.builder(
-      itemCount: favoritos.length,
-      itemBuilder: (context, index) {
-        final receta = favoritos[index];
-        return RecetaCard(
-          nombre: receta.nombre,
-          categoria: receta.categoria,
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => DetailScreen(receta: receta)),
-            );
-          },
-        );
-      },
+    return ListaRecetas(
+      recetas: recetas,
+      favoritos: favoritos,
+      onTapReceta: onTapReceta,
+      onFavorito: onFavorito,
+      mensajeVacio: 'Aún no tienes favoritos.\nToca el corazón en una receta.',
     );
   }
 }
