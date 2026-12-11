@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/receta_prueba.dart';
+import '../models/receta.dart';
 import 'receta_card.dart';
 
-// Lista reutilizable: la usan Inicio (todas) y Favoritos (solo las marcadas).
+// Lista reutilizable: la usan Inicio (resultados) y Favoritos (marcadas).
 class ListaRecetas extends StatelessWidget {
-  final List<RecetaPrueba> recetas;
-  final Set<String> favoritos;
-  final ValueChanged<RecetaPrueba> onTapReceta;
-  final ValueChanged<RecetaPrueba> onFavorito;
+  final List<Receta> recetas;
+  final Set<String> favoritos; // ids de las recetas favoritas
+  final ValueChanged<Receta> onTapReceta;
+  final ValueChanged<Receta> onFavorito;
   final String mensajeVacio;
 
   const ListaRecetas({
@@ -37,7 +37,8 @@ class ListaRecetas extends StatelessWidget {
         return RecetaCard(
           nombre: receta.nombre,
           categoria: receta.categoria,
-          esFavorito: favoritos.contains(receta.nombre),
+          imagenUrl: receta.imagen,
+          esFavorito: favoritos.contains(receta.id),
           onTap: () => onTapReceta(receta),
           onFavorito: () => onFavorito(receta),
         );

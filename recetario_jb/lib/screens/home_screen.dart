@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/receta_prueba.dart';
+import '../models/receta.dart';
+import '../services/receta_service.dart';
 import '../widgets/barra_busqueda.dart';
 import '../widgets/lista_recetas.dart';
 import 'detail_screen.dart';
@@ -20,29 +21,56 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  static const String _busquedaInicial = 'chicken';
+
+  final RecetaService _servicio = RecetaService();
+
   int _indice = 0; // 0 = Inicio, 1 = Favoritos
   final List<String> _titulos = ['Recetario JB', 'Favoritos'];
 
-  final Set<String> _favoritos = {}; // nombres de las recetas favoritas
-  String _busqueda = '';
+  List<Receta> _recetas = [];
+  final Map<String, Receta> _favoritos = {}; // id -> receta
+  bool _cargando = false;
 
-  void _alternarFavorito(RecetaPrueba receta) {
+  @override
+  void initState() {
+    super.initState();
+    _cargarRecetas(_busquedaInicial); // al abrir la app trae recetas reales
+  }
+
+  Future<void> _cargarRecetas(String texto) async {
+    setState(() => _cargando = true);
+    try {
+      final resultado = await _servicio.buscarPorNombre(texto);
+      if (!mounted) return;
+      setState(() => _recetas = resultado);
+    } catch (e) {
+      // En la Etapa 4 aquí mostraremos un mensaje de error al usuario.
+      debugPrint('Error al cargar recetas: $e');
+      if (!mounted) return;
+      setState(() => _recetas = []);
+    } finally {
+      if (mounted) setState(() => _cargando = false);
+    }
+  }
+
+  void _alternarFavorito(Receta receta) {
     setState(() {
-      if (_favoritos.contains(receta.nombre)) {
-        _favoritos.remove(receta.nombre);
+      if (_favoritos.containsKey(receta.id)) {
+        _favoritos.remove(receta.id);
       } else {
-        _favoritos.add(receta.nombre);
+        _favoritos[receta.id] = receta;
       }
     });
   }
 
-  void _abrirDetalle(RecetaPrueba receta) {
+  void _abrirDetalle(Receta receta) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => DetailScreen(
           receta: receta,
-          esFavorito: _favoritos.contains(receta.nombre),
+          esFavorito: _favoritos.containsKey(receta.id),
           onFavorito: () => _alternarFavorito(receta),
         ),
       ),
@@ -51,32 +79,32 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Filtra por el texto buscado (sin importar mayúsculas).
-    final filtradas = recetasPrueba
-        .where((r) => r.nombre.toLowerCase().contains(_busqueda.toLowerCase()))
-        .toList();
-
-    final soloFavoritas =
-        recetasPrueba.where((r) => _favoritos.contains(r.nombre)).toList();
+    final idsFavoritos = _favoritos.keys.toSet();
 
     final paginas = [
       Column(
         children: [
-          BarraBusqueda(onBuscar: (texto) => setState(() => _busqueda = texto)),
+          BarraBusqueda(
+            // Si el usuario limpia el buscador, volvemos a la lista inicial.
+            onBuscar: (texto) =>
+                _cargarRecetas(texto.isEmpty ? _busquedaInicial : texto),
+          ),
           Expanded(
-            child: ListaRecetas(
-              recetas: filtradas,
-              favoritos: _favoritos,
-              onTapReceta: _abrirDetalle,
-              onFavorito: _alternarFavorito,
-              mensajeVacio: 'No se encontraron recetas',
-            ),
+            child: _cargando
+                ? const Center(child: CircularProgressIndicator())
+                : ListaRecetas(
+                    recetas: _recetas,
+                    favoritos: idsFavoritos,
+                    onTapReceta: _abrirDetalle,
+                    onFavorito: _alternarFavorito,
+                    mensajeVacio: 'No se encontraron recetas',
+                  ),
           ),
         ],
       ),
       FavoritesScreen(
-        recetas: soloFavoritas,
-        favoritos: _favoritos,
+        recetas: _favoritos.values.toList(),
+        favoritos: idsFavoritos,
         onTapReceta: _abrirDetalle,
         onFavorito: _alternarFavorito,
       ),

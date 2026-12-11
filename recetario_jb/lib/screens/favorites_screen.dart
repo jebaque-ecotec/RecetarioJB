@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/receta_prueba.dart';
+import '../models/receta.dart';
 import '../widgets/lista_recetas.dart';
 
 // Sin Scaffold propio: el AppBar y el menú inferior los pone HomeScreen.
 class FavoritesScreen extends StatelessWidget {
-  final List<RecetaPrueba> recetas;
+  final List<Receta> recetas;
   final Set<String> favoritos;
-  final ValueChanged<RecetaPrueba> onTapReceta;
-  final ValueChanged<RecetaPrueba> onFavorito;
+  final ValueChanged<Receta> onTapReceta;
+  final ValueChanged<Receta> onFavorito;
 
   const FavoritesScreen({
     super.key,

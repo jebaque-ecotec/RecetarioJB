@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 class RecetaCard extends StatelessWidget {
   final String nombre;
   final String categoria;
+  final String imagenUrl;
   final bool esFavorito;
   final VoidCallback onTap;
   final VoidCallback onFavorito;
@@ -12,6 +13,7 @@ class RecetaCard extends StatelessWidget {
     super.key,
     required this.nombre,
     required this.categoria,
+    required this.imagenUrl,
     required this.esFavorito,
     required this.onTap,
     required this.onFavorito,
@@ -22,8 +24,23 @@ class RecetaCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: ListTile(
-        leading: const CircleAvatar(child: Icon(Icons.restaurant)),
-        title: Text(nombre),
+        leading: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.network(
+            imagenUrl,
+            width: 56,
+            height: 56,
+            fit: BoxFit.cover,
+            cacheWidth: 112,
+            // Si la imagen no carga, se muestra un ícono en su lugar.
+            errorBuilder: (_, __, ___) => const SizedBox(
+              width: 56,
+              height: 56,
+              child: Icon(Icons.restaurant),
+            ),
+          ),
+        ),
+        title: Text(nombre, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text(categoria),
         trailing: IconButton(
           icon: Icon(
