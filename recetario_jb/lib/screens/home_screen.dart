@@ -77,6 +77,25 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _construirLogo(BuildContext context) {
+    final esquema = Theme.of(context).colorScheme;
+    final icono = _indice == 0 ? Icons.restaurant_menu : Icons.favorite;
+
+    return Container(
+      width: 34,
+      height: 34,
+      decoration: BoxDecoration(
+        color: esquema.primaryContainer,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Icon(
+        icono,
+        size: 20,
+        color: esquema.onPrimaryContainer,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final idsFavoritos = _favoritos.keys.toSet();
@@ -112,7 +131,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_titulos[_indice]),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _construirLogo(context),
+            const SizedBox(width: 10),
+            Text(_titulos[_indice]),
+          ],
+        ),
         actions: [
           const Icon(Icons.dark_mode),
           Switch(
