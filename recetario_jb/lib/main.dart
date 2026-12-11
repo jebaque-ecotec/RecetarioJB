@@ -1,7 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'screens/home_screen.dart';
+import 'services/receta_service.dart';
 
-void main() => runApp(const RecetarioApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final recetas = await RecetaService().buscarPorNombre('chicken');
+  debugPrint('Recetas encontradas: ${recetas.length}');
+  debugPrint('Primera: ${recetas.first.nombre} | ${recetas.first.ingredientes.length} ingredientes');
+  runApp(const RecetarioApp());
+}
 
 class RecetarioApp extends StatefulWidget {
   const RecetarioApp({super.key});
