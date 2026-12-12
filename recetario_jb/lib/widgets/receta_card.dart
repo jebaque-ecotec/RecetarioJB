@@ -33,7 +33,7 @@ class RecetaCard extends StatelessWidget {
             fit: BoxFit.cover,
             cacheWidth: 112,
             // Si la imagen no carga, se muestra un ícono en su lugar.
-            errorBuilder: (_, __, ___) => const SizedBox(
+            errorBuilder: (_, _, _) => const SizedBox(
               width: 56,
               height: 56,
               child: Icon(Icons.restaurant),

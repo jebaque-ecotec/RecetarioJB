@@ -56,7 +56,7 @@ class _DetailScreenState extends State<DetailScreen> {
                 width: double.infinity,
                 height: 220,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const SizedBox(
+                errorBuilder: (_, _, _) => const SizedBox(
                   height: 220,
                   child: Center(child: Icon(Icons.restaurant_menu, size: 96)),
                 ),

@@ -1,6 +1,18 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'package:http/http.dart' as http;
 import '../models/receta.dart';
+
+// Error propio de la app: lleva un mensaje listo para mostrar al usuario.
+class ApiException implements Exception {
+  final String mensaje;
+
+  const ApiException(this.mensaje);
+
+  @override
+  String toString() => mensaje;
+}
 
 // Aquí vive TODA la comunicación con la API. Las pantallas no usan http.
 class RecetaService {
@@ -8,23 +20,39 @@ class RecetaService {
   static const String _ruta = '/api/json/v1/1';
 
   Future<List<Receta>> buscarPorNombre(String nombre) async {
-    // Uri.https arma la URL y codifica espacios y tildes por nosotros.
     final url = Uri.https(_host, '$_ruta/search.php', {'s': nombre});
 
-    final respuesta = await http.get(url).timeout(const Duration(seconds: 10));
+    try {
+      final respuesta =
+          await http.get(url).timeout(const Duration(seconds: 10));
 
-    if (respuesta.statusCode != 200) {
-      throw Exception('Error del servidor (${respuesta.statusCode})');
+      if (respuesta.statusCode != 200) {
+        throw ApiException(
+          'El servidor respondió con un error (${respuesta.statusCode}).',
+        );
+      }
+
+      final datos = jsonDecode(respuesta.body) as Map<String, dynamic>;
+      final lista = datos['meals'];
+
+      // Si no hay resultados, la API devuelve "meals": null.
+      if (lista == null) return [];
+
+      return (lista as List)
+          .map((item) => Receta.fromJson(item as Map<String, dynamic>))
+          .toList();
+    } on SocketException {
+      throw const ApiException(
+        'Sin conexión a internet. Revisa tu red e intenta de nuevo.',
+      );
+    } on http.ClientException {
+      throw const ApiException('No se pudo conectar con el servidor.');
+    } on TimeoutException {
+      throw const ApiException(
+        'La conexión tardó demasiado. Intenta de nuevo.',
+      );
+    } on FormatException {
+      throw const ApiException('La respuesta del servidor no es válida.');
     }
-
-    final datos = jsonDecode(respuesta.body) as Map<String, dynamic>;
-    final lista = datos['meals'];
-
-    // Si no hay resultados, la API devuelve "meals": null.
-    if (lista == null) return [];
-
-    return (lista as List)
-        .map((item) => Receta.fromJson(item as Map<String, dynamic>))
-        .toList();
   }
 }
