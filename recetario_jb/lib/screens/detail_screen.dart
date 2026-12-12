@@ -56,6 +56,13 @@ class _DetailScreenState extends State<DetailScreen> {
                 width: double.infinity,
                 height: 220,
                 fit: BoxFit.cover,
+                loadingBuilder: (context, child, progreso) {
+                  if (progreso == null) return child;
+                  return const SizedBox(
+                  height: 220,
+                  child: Center(child: CircularProgressIndicator()),
+                  );
+                },
                 errorBuilder: (_, _, _) => const SizedBox(
                   height: 220,
                   child: Center(child: Icon(Icons.restaurant_menu, size: 96)),
