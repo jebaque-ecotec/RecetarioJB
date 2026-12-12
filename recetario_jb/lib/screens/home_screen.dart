@@ -3,6 +3,7 @@ import '../models/receta.dart';
 import '../services/receta_service.dart';
 import '../widgets/barra_busqueda.dart';
 import '../widgets/lista_recetas.dart';
+import '../widgets/mensaje_error.dart';
 import 'detail_screen.dart';
 import 'favorites_screen.dart';
 
@@ -30,27 +31,44 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<Receta> _recetas = [];
   final Map<String, Receta> _favoritos = {}; // id -> receta
-  bool _cargando = false;
+
+  // Los 3 estados de la pantalla de Inicio:
+  bool _cargando = true; // mostrando el círculo de carga
+  String? _error; // null = no hay error; si no, el mensaje a mostrar
+  String _ultimaBusqueda = _busquedaInicial; // para el botón "Reintentar"
+
+  // Sirve para ignorar respuestas viejas si el usuario busca dos veces seguidas.
+  int _numeroPeticion = 0;
 
   @override
   void initState() {
     super.initState();
-    _cargarRecetas(_busquedaInicial); // al abrir la app trae recetas reales
+    _cargarRecetas(_busquedaInicial);
   }
 
   Future<void> _cargarRecetas(String texto) async {
-    setState(() => _cargando = true);
+    final miPeticion = ++_numeroPeticion;
+
+    setState(() {
+      _cargando = true;
+      _error = null;
+      _ultimaBusqueda = texto;
+    });
+
     try {
       final resultado = await _servicio.buscarPorNombre(texto);
-      if (!mounted) return;
-      setState(() => _recetas = resultado);
+      if (!mounted || miPeticion != _numeroPeticion) return;
+      setState(() {
+        _recetas = resultado;
+        _cargando = false;
+      });
     } catch (e) {
-      // En la Etapa 4 aquí mostraremos un mensaje de error al usuario.
-      debugPrint('Error al cargar recetas: $e');
-      if (!mounted) return;
-      setState(() => _recetas = []);
-    } finally {
-      if (mounted) setState(() => _cargando = false);
+      if (!mounted || miPeticion != _numeroPeticion) return;
+      setState(() {
+        _recetas = [];
+        _error = e is ApiException ? e.mensaje : 'Ocurrió un error inesperado.';
+        _cargando = false;
+      });
     }
   }
 
@@ -77,6 +95,29 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // Decide qué mostrar en Inicio: carga, error o la lista.
+  Widget _construirResultados(Set<String> idsFavoritos) {
+    if (_cargando) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    final error = _error;
+    if (error != null) {
+      return MensajeError(
+        mensaje: error,
+        onReintentar: () => _cargarRecetas(_ultimaBusqueda),
+      );
+    }
+
+    return ListaRecetas(
+      recetas: _recetas,
+      favoritos: idsFavoritos,
+      onTapReceta: _abrirDetalle,
+      onFavorito: _alternarFavorito,
+      mensajeVacio: 'No se encontraron recetas',
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final idsFavoritos = _favoritos.keys.toSet();
@@ -89,17 +130,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onBuscar: (texto) =>
                 _cargarRecetas(texto.isEmpty ? _busquedaInicial : texto),
           ),
-          Expanded(
-            child: _cargando
-                ? const Center(child: CircularProgressIndicator())
-                : ListaRecetas(
-                    recetas: _recetas,
-                    favoritos: idsFavoritos,
-                    onTapReceta: _abrirDetalle,
-                    onFavorito: _alternarFavorito,
-                    mensajeVacio: 'No se encontraron recetas',
-                  ),
-          ),
+          Expanded(child: _construirResultados(idsFavoritos)),
         ],
       ),
       FavoritesScreen(
