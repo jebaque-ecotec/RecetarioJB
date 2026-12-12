@@ -6,6 +6,7 @@ import '../widgets/lista_recetas.dart';
 import '../widgets/mensaje_error.dart';
 import 'detail_screen.dart';
 import 'favorites_screen.dart';
+import '../services/almacenamiento_services.dart';
 
 class HomeScreen extends StatefulWidget {
   final bool modoOscuro;
@@ -25,9 +26,10 @@ class _HomeScreenState extends State<HomeScreen> {
   static const String _busquedaInicial = 'chicken';
 
   final RecetaService _servicio = RecetaService();
+  final AlmacenamientoService _almacenamiento = AlmacenamientoService();
 
   int _indice = 0; // 0 = Inicio, 1 = Favoritos
-  final List<String> _titulos = ['Recetario JB', 'Favoritos'];
+  final List<String> _titulos = ['Recetario', 'Favoritos'];
 
   List<Receta> _recetas = [];
   final Map<String, Receta> _favoritos = {}; // id -> receta
@@ -44,6 +46,18 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _cargarRecetas(_busquedaInicial);
+    _cargarFavoritosGuardados();
+  }
+
+  // Recupera los favoritos que quedaron guardados en el teléfono.
+  Future<void> _cargarFavoritosGuardados() async {
+    final guardados = await _almacenamiento.cargarFavoritos();
+    if (!mounted) return;
+    setState(() {
+      for (final receta in guardados) {
+        _favoritos[receta.id] = receta;
+      }
+    });
   }
 
   Future<void> _cargarRecetas(String texto) async {
@@ -80,6 +94,8 @@ class _HomeScreenState extends State<HomeScreen> {
         _favoritos[receta.id] = receta;
       }
     });
+    // Cada cambio se guarda en el teléfono.
+    _almacenamiento.guardarFavoritos(_favoritos.values.toList());
   }
 
   void _abrirDetalle(Receta receta) {

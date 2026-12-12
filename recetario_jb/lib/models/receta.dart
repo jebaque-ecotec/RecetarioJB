@@ -1,4 +1,5 @@
-// Modelo real: se llena con el JSON que devuelve TheMealDB.
+// Modelo real: se llena con el JSON que devuelve TheMealDB
+// y también se puede guardar/recuperar del teléfono.
 class Receta {
   final String id;
   final String nombre;
@@ -18,7 +19,7 @@ class Receta {
     required this.ingredientes,
   });
 
-  // Convierte un Map (el JSON ya decodificado) en un objeto Receta.
+  // JSON de la API -> Receta.
   factory Receta.fromJson(Map<String, dynamic> json) {
     // La API trae los ingredientes en campos separados:
     // strIngredient1..strIngredient20 y strMeasure1..strMeasure20.
@@ -41,8 +42,36 @@ class Receta {
       ingredientes: ingredientes,
     );
   }
+
+  // Receta -> Map, para guardarla en el teléfono (formato propio de la app).
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'nombre': nombre,
+      'categoria': categoria,
+      'area': area,
+      'instrucciones': instrucciones,
+      'imagen': imagen,
+      'ingredientes': ingredientes,
+    };
+  }
+
+  // Map guardado en el teléfono -> Receta.
+  factory Receta.fromMap(Map<String, dynamic> map) {
+    final lista = map['ingredientes'] as List? ?? [];
+
+    return Receta(
+      id: _texto(map['id']),
+      nombre: _texto(map['nombre']),
+      categoria: _texto(map['categoria']),
+      area: _texto(map['area']),
+      instrucciones: _texto(map['instrucciones']),
+      imagen: _texto(map['imagen']),
+      ingredientes: lista.map((e) => e.toString()).toList(),
+    );
+  }
 }
 
-// Null safety: la API puede devolver null en cualquier campo.
+// Null safety: cualquier campo puede venir null.
 // Esta función lo convierte en un String vacío para que la app no se caiga.
 String _texto(dynamic valor) => (valor ?? '').toString().trim();

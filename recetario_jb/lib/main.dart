@@ -1,21 +1,35 @@
 import 'package:material_ui/material_ui.dart';
 import 'screens/home_screen.dart';
+import 'services/almacenamiento_services.dart';
 
+Future<void> main() async {
+  // Necesario para usar plugins (shared_preferences) antes de runApp.
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() => runApp(const RecetarioApp());
+  // Leemos el tema guardado ANTES de abrir la app, así no parpadea.
+  final oscuro = await AlmacenamientoService().cargarTemaOscuro();
+
+  runApp(RecetarioApp(modoOscuroInicial: oscuro));
+}
 
 class RecetarioApp extends StatefulWidget {
-  const RecetarioApp({super.key});
+  final bool modoOscuroInicial;
+
+  const RecetarioApp({super.key, required this.modoOscuroInicial});
 
   @override
   State<RecetarioApp> createState() => _RecetarioAppState();
 }
 
 class _RecetarioAppState extends State<RecetarioApp> {
-  ThemeMode _modo = ThemeMode.light;
+  final AlmacenamientoService _almacenamiento = AlmacenamientoService();
+
+  late ThemeMode _modo =
+      widget.modoOscuroInicial ? ThemeMode.dark : ThemeMode.light;
 
   void _cambiarTema(bool oscuro) {
     setState(() => _modo = oscuro ? ThemeMode.dark : ThemeMode.light);
+    _almacenamiento.guardarTemaOscuro(oscuro); // se guarda en el teléfono
   }
 
   @override
