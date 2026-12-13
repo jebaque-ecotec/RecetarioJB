@@ -19,9 +19,26 @@ class RecetaService {
   static const String _host = 'www.themealdb.com';
   static const String _ruta = '/api/json/v1/1';
 
-  Future<List<Receta>> buscarPorNombre(String nombre) async {
+  // Busca recetas por nombre (o parte del nombre).
+  Future<List<Receta>> buscarPorNombre(String nombre) {
     final url = Uri.https(_host, '$_ruta/search.php', {'s': nombre});
+    return _obtenerRecetas(url);
+  }
 
+  // Pide UNA receta al azar (random.php no necesita parámetros).
+  Future<Receta> obtenerAleatoria() async {
+    final url = Uri.https(_host, '$_ruta/random.php');
+    final recetas = await _obtenerRecetas(url);
+
+    if (recetas.isEmpty) {
+      throw const ApiException('No se pudo obtener una receta. Intenta de nuevo.');
+    }
+    return recetas.first;
+  }
+
+  // Método privado compartido: hace la petición, convierte el JSON
+  // y traduce los errores técnicos a mensajes entendibles.
+  Future<List<Receta>> _obtenerRecetas(Uri url) async {
     try {
       final respuesta =
           await http.get(url).timeout(const Duration(seconds: 10));

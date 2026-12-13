@@ -31,6 +31,8 @@ class ListaRecetas extends StatelessWidget {
     }
 
     return ListView.builder(
+      // Espacio abajo para que el botón flotante no tape la última receta.
+      padding: const EdgeInsets.only(bottom: 80),
       itemCount: recetas.length,
       itemBuilder: (context, index) {
         final receta = recetas[index];

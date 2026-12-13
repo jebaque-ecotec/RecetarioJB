@@ -42,6 +42,9 @@ class _HomeScreenState extends State<HomeScreen> {
   // Sirve para ignorar respuestas viejas si el usuario busca dos veces seguidas.
   int _numeroPeticion = 0;
 
+  // true mientras se pide la receta aleatoria (evita toques repetidos).
+  bool _buscandoAleatoria = false;
+
   @override
   void initState() {
     super.initState();
@@ -111,6 +114,27 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // Botón "Sorpréndeme": pide una receta al azar y abre su detalle.
+  Future<void> _sorprendeme() async {
+    if (_buscandoAleatoria) return;
+    setState(() => _buscandoAleatoria = true);
+
+    try {
+      final receta = await _servicio.obtenerAleatoria();
+      if (!mounted) return;
+      _abrirDetalle(receta);
+    } catch (e) {
+      if (!mounted) return;
+      final mensaje =
+          e is ApiException ? e.mensaje : 'Ocurrió un error inesperado.';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(mensaje)),
+      );
+    } finally {
+      if (mounted) setState(() => _buscandoAleatoria = false);
+    }
+  }
+
   // Decide qué mostrar en Inicio: carga, error o la lista.
   Widget _construirResultados(Set<String> idsFavoritos) {
     if (_cargando) {
@@ -175,6 +199,20 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: paginas[_indice],
+      // El botón solo aparece en la pestaña Inicio.
+      floatingActionButton: _indice == 0
+          ? FloatingActionButton.extended(
+              onPressed: _buscandoAleatoria ? null : _sorprendeme,
+              icon: _buscandoAleatoria
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.casino),
+              label: const Text('Sorpréndeme'),
+            )
+          : null,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _indice,
         onTap: (i) => setState(() => _indice = i),
