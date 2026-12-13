@@ -4,6 +4,7 @@ import '../services/receta_service.dart';
 import '../widgets/barra_busqueda.dart';
 import '../widgets/lista_recetas.dart';
 import '../widgets/mensaje_error.dart';
+import '../widgets/chips_categoria.dart';
 import 'detail_screen.dart';
 import 'favorites_screen.dart';
 import '../services/almacenamiento_services.dart';
@@ -45,6 +46,9 @@ class _HomeScreenState extends State<HomeScreen> {
   // true mientras se pide la receta aleatoria (evita toques repetidos).
   bool _buscandoAleatoria = false;
 
+  // Categoría elegida en los chips. null = "Todas".
+  String? _categoriaSeleccionada;
+
   @override
   void initState() {
     super.initState();
@@ -77,6 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted || miPeticion != _numeroPeticion) return;
       setState(() {
         _recetas = resultado;
+        _categoriaSeleccionada = null; // nueva búsqueda = sin filtro
         _cargando = false;
       });
     } catch (e) {
@@ -112,6 +117,24 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
+  }
+
+  // Categorías que existen en los resultados actuales (ordenadas A-Z).
+  List<String> get _categorias {
+    final lista = _recetas
+        .map((r) => r.categoria)
+        .where((c) => c.isNotEmpty)
+        .toSet()
+        .toList();
+    lista.sort();
+    return lista;
+  }
+
+  // Resultados filtrados por la categoría elegida (null = todos).
+  List<Receta> get _recetasVisibles {
+    final categoria = _categoriaSeleccionada;
+    if (categoria == null) return _recetas;
+    return _recetas.where((r) => r.categoria == categoria).toList();
   }
 
   // Botón "Sorpréndeme": pide una receta al azar y abre su detalle.
@@ -150,7 +173,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return ListaRecetas(
-      recetas: _recetas,
+      recetas: _recetasVisibles,
       favoritos: idsFavoritos,
       onTapReceta: _abrirDetalle,
       onFavorito: _alternarFavorito,
@@ -170,6 +193,13 @@ class _HomeScreenState extends State<HomeScreen> {
             onBuscar: (texto) =>
                 _cargarRecetas(texto.isEmpty ? _busquedaInicial : texto),
           ),
+          if (!_cargando && _error == null)
+            ChipsCategoria(
+              categorias: _categorias,
+              seleccionada: _categoriaSeleccionada,
+              onSeleccionar: (categoria) =>
+                  setState(() => _categoriaSeleccionada = categoria),
+            ),
           Expanded(child: _construirResultados(idsFavoritos)),
         ],
       ),
