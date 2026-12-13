@@ -5,6 +5,7 @@ import '../widgets/barra_busqueda.dart';
 import '../widgets/lista_recetas.dart';
 import '../widgets/mensaje_error.dart';
 import '../widgets/chips_categoria.dart';
+import '../widgets/boton_sorprendeme.dart';
 import 'detail_screen.dart';
 import 'favorites_screen.dart';
 import '../services/almacenamiento_services.dart';
@@ -231,18 +232,8 @@ class _HomeScreenState extends State<HomeScreen> {
       body: paginas[_indice],
       // El botón solo aparece en la pestaña Inicio.
       floatingActionButton: _indice == 0
-          ? FloatingActionButton.extended(
-              onPressed: _buscandoAleatoria ? null : _sorprendeme,
-              icon: _buscandoAleatoria
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.casino),
-              label: const Text('Sorpréndeme'),
-            )
-          : null,
+        ? BotonSorprendeme(cargando: _buscandoAleatoria, onPressed: _sorprendeme)
+         : null,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _indice,
         onTap: (i) => setState(() => _indice = i),
