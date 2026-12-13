@@ -159,7 +159,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_titulos[_indice]),
+        title: Row(
+         children: [
+          Image.asset('assets/icon/logo.png', height: 28),
+          const SizedBox(width: 8),
+          Text(_titulos[_indice]),
+           ],
+        ),
         actions: [
           const Icon(Icons.dark_mode),
           Switch(
