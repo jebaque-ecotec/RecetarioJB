@@ -1,4 +1,4 @@
-#RecetarioJB 🍲
+# 0. RecetarioJB 🍲
 App móvil en Flutter para buscar, ver y guardar recetas de todo el mundo, usando la API pública TheMealDB.
 
 Proyecto de la Actividad Integradora — Programación para Dispositivos Móviles (Programación IV)
@@ -57,15 +57,14 @@ flutter pub get
 # 3. Correr en emulador o celular conectado
 flutter run
 Requisitos: tener instalado Flutter / Dart y un emulador Android o un celular con depuración USB.
-<img width="361" height="789" alt="image" src="https://github.com/user-attachments/assets/8e774f30-c72f-4f2b-a78e-9fbffa7dae76" />
-<img width="361" height="789" alt="image" src="https://github.com/user-attachments/assets/a8137e29-a17d-4c11-ad4f-7cf6e4f15e3f" />
+
 
 Estructura del proyecto
 recetario_jb/
-├── lib/
-│   ├── main.dart
-│   ├── models/
-│   │   └── receta.dart              # Modelo de receta de TheMealDB
+lib/
+    main.dart
+    models/
+          receta.dart              # Modelo de receta de TheMealDB
 │   ├── screens/
 │   │   ├── home_screen.dart         # Lista, búsqueda, chips, botón Sorpréndeme
 │   │   ├── detail_screen.dart       # Detalle, ingredientes, favoritos
@@ -76,7 +75,7 @@ recetario_jb/
 │       └── lista_recetas.dart       # Lista reutilizable + estado de carga / error
 ├── pubspec.yaml
 └── README.md
-Si tus carpetas tienen otros nombres, ajusta esta lista a lo que realmente tienes en lib/.
+
 
 Cómo funciona lo más importante
 1. Pedir datos a la API
@@ -111,7 +110,7 @@ Juan Artos	jartoscuesta-boop	https://github.com/jartoscuesta-boop/pokedex-flutte
 Stalin Leon	Estalin34	https://github.com/Estalin34/IntegrativeActivityd1
 Enlaces
 Repositorio: https://github.com/jebaque-ecotec/RecetarioJB
-APK (Releases): pendiente de publicar
+APK (Releases): Recetario_JB.apk
 Video de la app: pendiente / no aplica
 Estado
 App funcional en main. Los PR #1 y #2 están abiertos para revisión antes de hacer merge. El README ya reemplaza la plantilla por defecto de Flutter.
