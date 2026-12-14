@@ -132,33 +132,57 @@ flutter run
 
 ```text
 recetario_jb/
+├── android/
+├── assets/
+│   └── icon/
+├── ios/
 ├── lib/
 │   ├── main.dart
+│   │
 │   ├── models/
-│   │   └── receta.dart
+│   │   ├── receta.dart
+│   │   └── receta_prueba.dart
+│   │
 │   ├── screens/
-│   │   ├── home_screen.dart
 │   │   ├── detail_screen.dart
-│   │   └── favorites_screen.dart
+│   │   ├── favorites_screen.dart
+│   │   └── home_screen.dart
+│   │
 │   ├── services/
+│   │   ├── almacenamiento_services.dart
 │   │   └── receta_service.dart
+│   │
 │   └── widgets/
-│       └── lista_recetas.dart
-├── pubspec.yaml
-└── README.md
+│       ├── barra_busqueda.dart
+│       ├── boton_sorprendeme.dart
+│       ├── chips_categoria.dart
+│       ├── lista_recetas.dart
+│       ├── mensaje_error.dart
+│       └── receta_card.dart
+│
+├── linux/
+├── macos/
+└── ...
 ```
 
-### Descripción de archivos
+### 📋 Descripción de archivos Dart
 
-| Archivo | Función |
-|:---|:---|
-| `main.dart` | Inicio de la aplicación |
-| `receta.dart` | Modelo de datos |
-| `home_screen.dart` | Pantalla principal |
-| `detail_screen.dart` | Detalle de recetas |
-| `favorites_screen.dart` | Recetas favoritas |
-| `receta_service.dart` | Comunicación con TheMealDB |
-| `lista_recetas.dart` | Lista reutilizable |
+| Carpeta | Archivo | Función |
+|:---|:---|:---|
+| lib | `main.dart` | Inicio de la aplicación |
+| models | `receta.dart` | Modelo de recetas |
+| models | `receta_prueba.dart` | Modelo o datos de prueba |
+| screens | `home_screen.dart` | Pantalla principal |
+| screens | `detail_screen.dart` | Detalle de recetas |
+| screens | `favorites_screen.dart` | Recetas favoritas |
+| services | `receta_service.dart` | Comunicación con TheMealDB |
+| services | `almacenamiento_services.dart` | Almacenamiento local |
+| widgets | `barra_busqueda.dart` | Barra de búsqueda |
+| widgets | `boton_sorprendeme.dart` | Botón de receta aleatoria |
+| widgets | `chips_categoria.dart` | Filtros por categoría |
+| widgets | `lista_recetas.dart` | Lista de recetas |
+| widgets | `mensaje_error.dart` | Mensajes de error |
+| widgets | `receta_card.dart` | Tarjeta de presentación de recetas |
 
 ---
 
