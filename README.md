@@ -29,7 +29,7 @@ RecetarioJB permite:
 
 ## 📸 Capturas de pantalla
 
-Las capturas reales de la aplicación se incorporarán aquí.
+Las capturas reales de la aplicación están en el PDF entregado en el Blackboard.
 
 | Inicio | Detalle | Favoritos |
 |:---:|:---:|:---:|
