@@ -1,4 +1,4 @@
-RecetarioJB 🍲
+#RecetarioJB 🍲
 App móvil en Flutter para buscar, ver y guardar recetas de todo el mundo, usando la API pública TheMealDB.
 
 Proyecto de la Actividad Integradora — Programación para Dispositivos Móviles (Programación IV)
@@ -57,6 +57,8 @@ flutter pub get
 # 3. Correr en emulador o celular conectado
 flutter run
 Requisitos: tener instalado Flutter / Dart y un emulador Android o un celular con depuración USB.
+<img width="361" height="789" alt="image" src="https://github.com/user-attachments/assets/8e774f30-c72f-4f2b-a78e-9fbffa7dae76" />
+<img width="361" height="789" alt="image" src="https://github.com/user-attachments/assets/a8137e29-a17d-4c11-ad4f-7cf6e4f15e3f" />
 
 Estructura del proyecto
 recetario_jb/
