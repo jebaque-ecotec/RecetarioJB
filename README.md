@@ -1,118 +1,305 @@
-# 0. RecetarioJB 🍲
-App móvil en Flutter para buscar, ver y guardar recetas de todo el mundo, usando la API pública TheMealDB.
+# 🍲 RecetarioJB
 
-Proyecto de la Actividad Integradora — Programación para Dispositivos Móviles (Programación IV)
-Universidad ECOTEC · Autora: Jessy Baque Arcia
+Aplicación móvil desarrollada en **Flutter** para buscar, visualizar y guardar recetas de diferentes partes del mundo utilizando la API pública **TheMealDB**.
 
-Repositorio: https://github.com/jebaque-ecotec/RecetarioJB
+**Proyecto:** Actividad Integradora - Programación para Dispositivos Móviles (Programación IV)  
+**Universidad:** ECOTEC  
+**Autora:** Jessy Baque Arcia
 
-Qué hace la app
-Muestra una lista de recetas con imagen, nombre, categoría y área.
-Busca recetas por nombre, con chips de categoría para filtrar.
-Abre el detalle de cada receta con ingredientes, contador de ingredientes, instrucciones y botón de favoritos.
-Guarda favoritos para consultarlos después, sin volver a buscarlos.
-Botón “Sorpréndeme”: pide una receta aleatoria a TheMealDB (random.php) y abre su detalle.
-Guarda el tema (claro / oscuro) y los favoritos aunque cierres y reabras la app.
-Muestra estado de carga mientras llegan los datos y estado de error con botón Reintentar si falla la conexión o la API.
-Capturas
-Pega aquí tus capturas reales cuando las subas a GitHub (o déjalas en assets/ y cambia las rutas).
+🔗 **Repositorio:** [RecetarioJB](https://github.com/jebaque-ecotec/RecetarioJB)
 
-Inicio	Detalle	Favoritos
-Lista de recetas, buscador, chips y botón Sorpréndeme	Ingredientes, instrucciones y favoritos	Recetas guardadas
-Funcionalidades
- Lista de recetas desde TheMealDB
- Búsqueda + chips de categoría
- Pantalla de detalle con contador de ingredientes
- Favoritos con persistencia local
- Tema claro / oscuro con persistencia local
- Botón Sorpréndeme (receta aleatoria)
- Estado de carga
- Estado de error + Reintentar
- Feedback visual al guardar / quitar favoritos (SnackBar + tooltip)
- Logotipo en el AppBar de HomeScreen
-Tecnologías
-Flutter + Dart
-TheMealDB API — REST, con http
-Future / async-await para pedir datos y manejar carga y error
-SharedPreferences para persistencia local de favoritos y tema
-Git + GitHub — ramas feature/*, Pull Requests y revisión de código
-GitHub Desktop para historial y commits
-API utilizada
-Base: https://www.themealdb.com/api/json/v1/1/
-Documentación: https://www.themealdb.com/api.php
-Ejemplos usados:
-Buscar por nombre: search.php?s=
-Receta aleatoria: random.php
-Detalle por ID: lookup.php?i=
-Cómo correr el proyecto
-El proyecto Flutter está en la carpeta recetario_jb/.
+---
 
-# 1. Clonar el repo
+## 📱 ¿Qué hace la aplicación?
+
+RecetarioJB permite:
+
+- 🍽️ Visualizar recetas con imagen, nombre, categoría y procedencia.
+- 🔎 Buscar recetas por nombre.
+- 🏷️ Filtrar recetas mediante categorías.
+- 📖 Consultar ingredientes e instrucciones de preparación.
+- ❤️ Guardar recetas favoritas.
+- 🎲 Descubrir recetas aleatorias con el botón **Sorpréndeme**.
+- 🌙 Cambiar entre tema claro y oscuro.
+- 💾 Conservar favoritos y preferencias al cerrar la aplicación.
+- 🔄 Mostrar estados de carga y errores de conexión.
+- 🔁 Reintentar solicitudes cuando falla la API.
+
+---
+
+## 📸 Capturas de pantalla
+
+Las capturas reales de la aplicación se incorporarán aquí.
+
+| Inicio | Detalle | Favoritos |
+|:---:|:---:|:---:|
+| Lista de recetas, buscador y categorías | Ingredientes e instrucciones | Recetas guardadas |
+
+---
+
+## ✅ Funcionalidades
+
+- [x] Lista de recetas desde TheMealDB.
+- [x] Búsqueda por nombre.
+- [x] Filtros mediante categorías.
+- [x] Pantalla de detalle.
+- [x] Contador de ingredientes.
+- [x] Favoritos con persistencia local.
+- [x] Tema claro y oscuro.
+- [x] Persistencia de preferencias.
+- [x] Botón Sorpréndeme.
+- [x] Indicador de carga.
+- [x] Manejo de errores.
+- [x] Botón Reintentar.
+- [x] Notificaciones mediante SnackBar.
+- [x] Tooltip en botones.
+- [x] Logotipo en AppBar.
+
+---
+
+## 🛠️ Tecnologías utilizadas
+
+| Tecnología | Descripción |
+|:---|:---|
+| Flutter | Framework de desarrollo móvil |
+| Dart | Lenguaje de programación |
+| TheMealDB | API REST de recetas |
+| HTTP | Comunicación con la API |
+| Future / async-await | Operaciones asíncronas |
+| SharedPreferences | Almacenamiento local |
+| Git | Control de versiones |
+| GitHub | Repositorio y colaboración |
+| GitHub Desktop | Gestión de commits |
+
+---
+
+## 🌐 API utilizada
+
+La aplicación consume la API pública TheMealDB.
+
+**URL base:**
+
+https://www.themealdb.com/api/json/v1/1/
+
+**Documentación oficial:**
+
+https://www.themealdb.com/api.php
+
+### Endpoints utilizados
+
+| Funcionalidad | Endpoint |
+|:---|:---|
+| Buscar recetas | `search.php?s=` |
+| Receta aleatoria | `random.php` |
+| Consultar detalle | `lookup.php?i=` |
+
+---
+
+## 🚀 Instalación y ejecución
+
+El proyecto Flutter se encuentra en la carpeta `recetario_jb/`.
+
+### 1. Clonar el repositorio
+
+```bash
 git clone https://github.com/jebaque-ecotec/RecetarioJB.git
 cd RecetarioJB/recetario_jb
+```
 
-# 2. Instalar dependencias
+### 2. Instalar dependencias
+
+```bash
 flutter pub get
+```
 
-# 3. Correr en emulador o celular conectado
+### 3. Ejecutar la aplicación
+
+```bash
 flutter run
-Requisitos: tener instalado Flutter / Dart y un emulador Android o un celular con depuración USB.
+```
 
+### Requisitos
 
-Estructura del proyecto
+- Flutter SDK instalado.
+- Dart SDK.
+- Android Studio o Visual Studio Code.
+- Emulador Android o dispositivo físico.
+- Depuración USB habilitada si se utiliza un celular.
+
+---
+
+## 📂 Estructura del proyecto
+
+```text
 recetario_jb/
-lib/
-    main.dart
-    models/
-          receta.dart              # Modelo de receta de TheMealDB
+├── lib/
+│   ├── main.dart
+│   ├── models/
+│   │   └── receta.dart
 │   ├── screens/
-│   │   ├── home_screen.dart         # Lista, búsqueda, chips, botón Sorpréndeme
-│   │   ├── detail_screen.dart       # Detalle, ingredientes, favoritos
-│   │   └── favorites_screen.dart    # Favoritos guardados
+│   │   ├── home_screen.dart
+│   │   ├── detail_screen.dart
+│   │   └── favorites_screen.dart
 │   ├── services/
-│   │   └── receta_service.dart      # Llamadas a TheMealDB (search, random, lookup)
+│   │   └── receta_service.dart
 │   └── widgets/
-│       └── lista_recetas.dart       # Lista reutilizable + estado de carga / error
+│       └── lista_recetas.dart
 ├── pubspec.yaml
 └── README.md
+```
 
+### Descripción de archivos
 
-Cómo funciona lo más importante
-1. Pedir datos a la API
-receta_service.dart hace GET a TheMealDB y convierte el JSON a objetos Receta. La pantalla espera ese Future y muestra carga, datos o error según el resultado.
+| Archivo | Función |
+|:---|:---|
+| `main.dart` | Inicio de la aplicación |
+| `receta.dart` | Modelo de datos |
+| `home_screen.dart` | Pantalla principal |
+| `detail_screen.dart` | Detalle de recetas |
+| `favorites_screen.dart` | Recetas favoritas |
+| `receta_service.dart` | Comunicación con TheMealDB |
+| `lista_recetas.dart` | Lista reutilizable |
 
-2. Botón Sorpréndeme
-En home_screen.dart, la función _sorprendeme() pide una receta aleatoria con random.php. Usa la bandera _buscandoAleatoria para evitar toques repetidos y el contador _numeroPeticion para ignorar respuestas viejas si el usuario busca dos veces seguidas. Si sale bien, abre DetailScreen; si falla, muestra un SnackBar.
+---
 
-3. Persistencia
-Favoritos y tema se guardan con SharedPreferences. Al reabrir la app se leen esos valores y se muestran los mismos favoritos y el mismo tema que había antes de cerrar.
+## ⚙️ Funcionamiento de la aplicación
 
-Colaboración
-Este repo tiene 2 colaboradores aceptados en Settings → Collaborators:
+### 1. Consumo de la API
 
-Estalin Leon — Estalin34
-Juan Artos — jartoscuesta-boop
-Pull Requests recibidos en este repo
-Los 2 PR recibidos son de Juan Artos y en el momento del informe estaban en estado Open, pendientes de revisión y merge:
+El archivo `receta_service.dart` realiza solicitudes HTTP GET a TheMealDB.
 
-PR	Rama	Qué mejora	Archivo
-#1	feature/mejora-busqueda → main	Logotipo / insignia en el AppBar de HomeScreen con los colores del ColorScheme	recetario_jb/lib/screens/home_screen.dart
-#2	feature/mejora-interfaz → main	Detalle con contador de ingredientes, tarjetas con borde, íconos y feedback con SnackBar + tooltip	recetario_jb/lib/screens/detail_screen.dart
-Rotación de mejoras
-Estudiante	Mejora en el repo de
-Jessy Baque Arcia	Stalin Leon
-Juan Artos	Jessy Baque Arcia
-Stalin Leon	Juan Artos
-Equipo
-Integrante	Usuario de GitHub	Repositorio
-Jessy Baque Arcia	jebaque-ecotec	https://github.com/jebaque-ecotec/RecetarioJB
-Juan Artos	jartoscuesta-boop	https://github.com/jartoscuesta-boop/pokedex-flutter-ecotec
-Stalin Leon	Estalin34	https://github.com/Estalin34/IntegrativeActivityd1
-Enlaces
-Repositorio: https://github.com/jebaque-ecotec/RecetarioJB
-APK (Releases): Recetario_JB.apk
-Video de la app: pendiente / no aplica
-Estado
-App funcional en main. Los PR #1 y #2 están abiertos para revisión antes de hacer merge. El README ya reemplaza la plantilla por defecto de Flutter.
+Los datos recibidos en formato JSON se convierten en objetos de tipo `Receta`.
 
-Hecho con Flutter + TheMealDB · ECOTEC — Programación para Dispositivos Móviles
+La aplicación utiliza operaciones asíncronas para manejar:
+
+- Carga de información.
+- Visualización de resultados.
+- Errores de conexión.
+
+### 2. Botón Sorpréndeme
+
+La función `_sorprendeme()` ubicada en `home_screen.dart` solicita una receta aleatoria mediante:
+
+```text
+random.php
+```
+
+Utiliza:
+
+- `_buscandoAleatoria`: evita solicitudes repetidas.
+- `_numeroPeticion`: ignora respuestas antiguas.
+
+Cuando la solicitud es correcta, se abre `DetailScreen`.
+
+Si ocurre un error, se muestra un `SnackBar`.
+
+### 3. Persistencia local
+
+Se utiliza `SharedPreferences` para almacenar:
+
+- Recetas favoritas.
+- Tema claro u oscuro.
+
+Los datos permanecen guardados aunque se cierre la aplicación.
+
+---
+
+## 🤝 Colaboración
+
+El repositorio cuenta con dos colaboradores aceptados.
+
+| Colaborador | Usuario GitHub |
+|:---|:---|
+| Stalin Leon | Estalin34 |
+| Juan Artos | jartoscuesta-boop |
+
+---
+
+## 🔀 Pull Requests recibidos
+
+Durante la elaboración del informe se registraron dos Pull Requests.
+
+| PR | Rama | Mejora |
+|:---:|:---|:---|
+| #1 | `feature/mejora-busqueda` | Logotipo en AppBar |
+| #2 | `feature/mejora-interfaz` | Mejoras en detalle de recetas |
+
+### Pull Request #1
+
+**Archivo:**
+
+`recetario_jb/lib/screens/home_screen.dart`
+
+**Mejora:**
+
+Incorporación de logotipo o insignia en el AppBar utilizando colores del ColorScheme.
+
+### Pull Request #2
+
+**Archivo:**
+
+`recetario_jb/lib/screens/detail_screen.dart`
+
+**Mejoras:**
+
+- Contador de ingredientes.
+- Tarjetas con bordes.
+- Iconografía.
+- Feedback mediante SnackBar.
+- Tooltip en botones.
+
+**Estado al momento del informe:** Open, pendientes de revisión y merge.
+
+---
+
+## 🔄 Rotación de mejoras
+
+| Estudiante | Repositorio donde realizó mejoras |
+|:---|:---|
+| Jessy Baque Arcia | Stalin Leon |
+| Juan Artos | Jessy Baque Arcia |
+| Stalin Leon | Juan Artos |
+
+---
+
+## 👥 Equipo de trabajo
+
+| Integrante | GitHub | Repositorio |
+|:---|:---|:---|
+| Jessy Baque Arcia | jebaque-ecotec | [RecetarioJB](https://github.com/jebaque-ecotec/RecetarioJB) |
+| Juan Artos | jartoscuesta-boop | [Pokédex Flutter](https://github.com/jartoscuesta-boop/pokedex-flutter-ecotec) |
+| Stalin Leon | Estalin34 | [IntegrativeActivity](https://github.com/Estalin34/IntegrativeActivityd1) |
+
+---
+
+## 🔗 Enlaces importantes
+
+- 📂 **Repositorio:** [RecetarioJB](https://github.com/jebaque-ecotec/RecetarioJB)
+- 📱 **APK:** `Recetario_JB.apk` (Releases)
+- 🎥 **Video:** Pendiente / No aplica
+- 🌐 **API:** [TheMealDB](https://www.themealdb.com/api.php)
+
+---
+
+## 📌 Estado del proyecto
+
+✅ Aplicación funcional en la rama `main`.
+
+✅ README personalizado.
+
+✅ Integración con TheMealDB.
+
+✅ Persistencia de favoritos y preferencias.
+
+🔄 Pull Requests #1 y #2 pendientes de revisión al momento del informe.
+
+---
+
+### 🎓 Universidad ECOTEC
+
+**Actividad Integradora**  
+Programación para Dispositivos Móviles (Programación IV)
+
+**Desarrollado por:** Jessy Baque Arcia
+
+🍲 Hecho con Flutter + TheMealDB
