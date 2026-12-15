@@ -274,15 +274,6 @@ Incorporación de logotipo o insignia en el AppBar utilizando colores del ColorS
 
 **Estado al momento del informe:** Open, pendientes de revisión y merge.
 
----
-
-## 🔄 Rotación de mejoras
-
-| Estudiante | Repositorio donde realizó mejoras |
-|:---|:---|
-| Jessy Baque Arcia | Stalin Leon |
-| Juan Artos | Jessy Baque Arcia |
-| Stalin Leon | Juan Artos |
 
 ---
 
@@ -300,7 +291,7 @@ Incorporación de logotipo o insignia en el AppBar utilizando colores del ColorS
 
 - 📂 **Repositorio:** [RecetarioJB](https://github.com/jebaque-ecotec/RecetarioJB)
 - 📱 **APK:** `Recetario_JB.apk` (Releases)
-- 🎥 **Video:** Pendiente / No aplica
+- 🎥 **Video:** [link](https://drive.google.com/file/d/1KU6ENxKOlvZdtO-Tg9mLbqo6nuYHTo29/view?usp=sharing)
 - 🌐 **API:** [TheMealDB](https://www.themealdb.com/api.php)
 
 ---
